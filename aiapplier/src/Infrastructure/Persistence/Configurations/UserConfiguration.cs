@@ -20,6 +20,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.OAuthProvider).HasColumnName("oauth_provider").HasMaxLength(50);
         builder.Property(u => u.OAuthProviderId).HasColumnName("oauth_provider_id").HasMaxLength(255);
         builder.Property(u => u.FailedLoginAttempts).HasColumnName("failed_login_attempts").HasDefaultValue(0);
+        builder.Property(u => u.LastFailedLoginAt).HasColumnName("last_failed_login_at");
         builder.Property(u => u.LockoutEnd).HasColumnName("lockout_end");
         builder.Property(u => u.LastLoginAt).HasColumnName("last_login_at");
         builder.Property(u => u.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("NOW()");

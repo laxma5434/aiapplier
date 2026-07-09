@@ -11,6 +11,7 @@ public class User
     public string? OAuthProvider { get; set; }
     public string? OAuthProviderId { get; set; }
     public int FailedLoginAttempts { get; set; }
+    public DateTimeOffset? LastFailedLoginAt { get; set; }
     public DateTimeOffset? LockoutEnd { get; set; }
     public DateTimeOffset? LastLoginAt { get; set; }
     public DateTimeOffset CreatedAt { get; set; }

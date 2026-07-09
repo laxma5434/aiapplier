@@ -53,20 +53,20 @@ This implementation plan follows a phased approach to build the AI Job Copilot S
     - Configure AutoMapper profiles assembly scanning
     - _Requirements: 13.6_
 
-- [ ] 2. Phase 2: Authentication
-  - [~] 2.1 Implement user registration with email verification
+- [x] 2. Phase 2: Authentication
+  - [x] 2.1 Implement user registration with email verification
     - Create RegisterCommand with FluentValidation (email, password complexity, name)
     - Implement RegisterCommandHandler: create user, hash password with bcrypt, send verification email
     - Create VerifyEmailCommand and handler with 24-hour token expiry
     - Implement email verification token generation and storage
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.13_
 
-  - [ ]* 2.2 Write property test for password complexity validation
+  - [x]* 2.2 Write property test for password complexity validation
     - **Property 1: Password Complexity Validation**
     - Use FsCheck to generate arbitrary strings and verify the validator accepts if and only if all complexity rules are met
     - **Validates: Requirements 1.13**
 
-  - [~] 2.3 Implement JWT login and token management
+  - [x] 2.3 Implement JWT login and token management
     - Create LoginCommand with credential validation
     - Implement JWT access token generation (RS256, 15-min expiry)
     - Implement refresh token generation (7-day expiry, stored hashed)
@@ -74,40 +74,40 @@ This implementation plan follows a phased approach to build the AI Job Copilot S
     - Implement token revocation on logout
     - _Requirements: 1.5, 1.11, 1.12_
 
-  - [ ]* 2.4 Write property test for invalid token rejection
+  - [x]* 2.4 Write property test for invalid token rejection
     - **Property 2: Invalid Token Rejection**
     - Generate malformed, expired, and revoked refresh tokens; verify all return 401
     - **Validates: Requirements 1.12**
 
-  - [~] 2.5 Implement account lockout mechanism
+  - [x] 2.5 Implement account lockout mechanism
     - Track failed login attempts per account with 10-minute sliding window
     - Lock account for 15 minutes after 5+ failed attempts
     - Send lockout notification email
     - _Requirements: 1.14_
 
-  - [ ]* 2.6 Write property test for account lockout after failed attempts
+  - [x]* 2.6 Write property test for account lockout after failed attempts
     - **Property 3: Account Lockout After Failed Attempts**
     - Generate sequences of N failed login attempts; verify lockout triggers when N > 5 within 10 minutes
     - **Validates: Requirements 1.14**
 
-  - [ ]* 2.7 Write property test for verification token expiry
+  - [x]* 2.7 Write property test for verification token expiry
     - **Property 4: Verification Token Expiry**
     - Generate tokens with various ages; verify tokens older than 24 hours are always rejected
     - **Validates: Requirements 1.4**
 
-  - [~] 2.8 Implement OAuth providers (Google and GitHub)
+  - [x] 2.8 Implement OAuth providers (Google and GitHub)
     - Create GoogleOAuthCommand and handler for token exchange and account linking
     - Create GitHubOAuthCommand and handler for token exchange and account linking
     - Handle new user creation and existing account linking for both providers
     - _Requirements: 1.6, 1.7_
 
-  - [~] 2.9 Implement password reset flow
+  - [x] 2.9 Implement password reset flow
     - Create ForgotPasswordCommand: generate reset token (1-hour expiry), send email
     - Return generic success message regardless of email existence
     - Create ResetPasswordCommand: validate token, update password hash, revoke all refresh tokens
     - _Requirements: 1.8, 1.9, 1.10_
 
-  - [~] 2.10 Implement Angular auth module (login, register, OAuth, guards)
+  - [x] 2.10 Implement Angular auth module (login, register, OAuth, guards)
     - Create auth service with token storage and refresh logic
     - Implement login, register, forgot-password, and reset-password pages
     - Add OAuth buttons for Google and GitHub

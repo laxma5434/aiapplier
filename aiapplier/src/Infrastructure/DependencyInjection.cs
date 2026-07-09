@@ -1,7 +1,9 @@
 using AIJobCopilot.Application;
 using AIJobCopilot.Application.Interfaces;
 using AIJobCopilot.Domain;
+using AIJobCopilot.Infrastructure.Persistence;
 using AIJobCopilot.Infrastructure.Services;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -24,8 +26,22 @@ public static class DependencyInjection
         _ = typeof(DomainMarker);
 
         services.AddRedisCache(configuration);
+        services.AddDatabase(configuration);
 
-        // Infrastructure service registrations will be added in subsequent tasks.
+        // Register the database context interface
+        services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
+
+        // Register JWT token service
+        services.AddSingleton<IJwtTokenService, JwtTokenService>();
+
+        // Register auth-related services
+        services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
+        services.AddSingleton<ITokenGenerator, TokenGenerator>();
+        services.AddScoped<IEmailService, EmailService>();
+
+        // Register OAuth service with HttpClient
+        services.AddHttpClient<IOAuthService, OAuthService>();
+
         return services;
     }
 
@@ -68,6 +84,17 @@ public static class DependencyInjection
 
         // Register ICacheService as singleton
         services.AddSingleton<ICacheService, RedisCacheService>();
+
+        return services;
+    }
+
+    private static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
+    {
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? "Host=localhost;Database=aijobcopilot;Username=postgres;Password=postgres";
+
+        services.AddDbContext<AppDbContext>(options =>
+            options.UseNpgsql(connectionString));
 
         return services;
     }

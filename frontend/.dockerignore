@@ -1,0 +1,15 @@
+node_modules
+dist
+.angular
+.git
+.vscode
+.idea
+*.log
+Dockerfile
+.dockerignore
+docker-compose*
+.env
+.env.*
+coverage
+e2e
+karma.conf.js

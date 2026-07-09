@@ -1,0 +1,51 @@
+@use '@angular/material' as mat;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Angular Material custom theme
+$ai-job-copilot-primary: mat.m2-define-palette(mat.$m2-blue-palette);
+$ai-job-copilot-accent: mat.m2-define-palette(mat.$m2-indigo-palette);
+$ai-job-copilot-warn: mat.m2-define-palette(mat.$m2-red-palette);
+
+$ai-job-copilot-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $ai-job-copilot-primary,
+    accent: $ai-job-copilot-accent,
+    warn: $ai-job-copilot-warn,
+  ),
+  typography: mat.m2-define-typography-config(
+    $font-family: 'Inter, sans-serif',
+  ),
+));
+
+@include mat.all-component-themes($ai-job-copilot-theme);
+
+// Dark theme
+$ai-job-copilot-dark-theme: mat.m2-define-dark-theme((
+  color: (
+    primary: $ai-job-copilot-primary,
+    accent: $ai-job-copilot-accent,
+    warn: $ai-job-copilot-warn,
+  ),
+));
+
+.dark-theme {
+  @include mat.all-component-colors($ai-job-copilot-dark-theme);
+}
+
+// Global styles
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  @apply bg-white text-gray-900;
+}
+
+.dark-theme body {
+  @apply bg-gray-900 text-gray-100;
+}

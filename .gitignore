@@ -1,0 +1,32 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+*.vs/
+.idea/
+
+# Node
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Environment
+.env
+*.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.swp
+
+# Docker volumes
+postgres_data/
+redis_data/
+
+# Coverage
+**/coverage/
+**/TestResults/
